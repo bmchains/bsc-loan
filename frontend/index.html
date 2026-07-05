@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BSC Flash Loan Automation</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
+  </head>
+  <body>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">BNB Chain</p>
+          <h1>Flash Loan Automation Console</h1>
+          <p class="subtitle">
+            Minimal operator dashboard for an Aave V3 flash-loan receiver with
+            a PancakeSwap-compatible router strategy.
+          </p>
+        </div>
+        <button id="connectButton" class="primary">Connect Wallet</button>
+      </section>
+
+      <section class="status-grid">
+        <div class="card">
+          <h2>Wallet</h2>
+          <p id="walletAddress">Not connected</p>
+        </div>
+        <div class="card">
+          <h2>Network</h2>
+          <p id="networkName">Unknown</p>
+        </div>
+        <div class="card">
+          <h2>Contract</h2>
+          <p id="activeContract">Not loaded</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Contract setup</h2>
+          <label>
+            Contract address
+            <input id="contractAddress" placeholder="0x..." />
+          </label>
+          <div class="button-row">
+            <button id="loadContractButton">Load Contract</button>
+          </div>
+          <label>
+            Allowed asset
+            <input id="allowedAsset" placeholder="0x..." />
+          </label>
+          <button id="allowAssetButton">Allow Asset</button>
+          <label>
+            Allowed router
+            <input id="allowedRouter" placeholder="0x..." />
+          </label>
+          <button id="allowRouterButton">Allow Router</button>
+        </article>
+
+        <article class="card">
+          <h2>Flash loan request</h2>
+          <label>
+            Borrow asset
+            <input id="asset" placeholder="0x..." />
+          </label>
+          <div class="split">
+            <label>
+              Amount
+              <input id="amount" placeholder="1000" />
+            </label>
+            <label>
+              Decimals
+              <input id="decimals" type="number" value="18" />
+            </label>
+          </div>
+          <label>
+            Strategy router
+            <input id="router" placeholder="0x..." />
+          </label>
+          <label>
+            Profit token
+            <input id="profitToken" placeholder="0x..." />
+          </label>
+          <label>
+            Minimum profit
+            <input id="minProfit" placeholder="0.01" />
+          </label>
+          <label>
+            Router calldata
+            <textarea
+              id="routerCalldata"
+              rows="7"
+              placeholder="0x..."
+            ></textarea>
+          </label>
+          <button id="requestFlashLoanButton" class="primary">
+            Request Flash Loan
+          </button>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Notes</h2>
+        <ul>
+          <li>Use BNB Chain in MetaMask before sending transactions.</li>
+          <li>Only whitelisted assets and routers are accepted by the contract.</li>
+          <li>Router calldata must be prepared off-chain for your strategy.</li>
+          <li>
+            This UI is an MVP operator console, not an audited production app.
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Activity</h2>
+        <pre id="activityLog">Ready.</pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

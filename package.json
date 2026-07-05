@@ -1,0 +1,20 @@
+{
+  "name": "bsc-flash-loan-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MVP BNB Chain flash-loan automation platform using Aave V3",
+  "scripts": {
+    "compile": "hardhat compile",
+    "clean": "hardhat clean",
+    "configure:bsc": "hardhat run scripts/configure.js --network bsc",
+    "configure:bscTestnet": "hardhat run scripts/configure.js --network bscTestnet",
+    "deploy:bsc": "hardhat run scripts/deploy.js --network bsc",
+    "deploy:bscTestnet": "hardhat run scripts/deploy.js --network bscTestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.2",
+    "hardhat": "^2.22.10"
+  }
+}
